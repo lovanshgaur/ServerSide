@@ -1,16 +1,17 @@
 const express = require("express");
-const connectDB = require("./config/DB.js");
 const app = express();
-require("dotenv").config();
 
+require("dotenv").config();
 const PORT = process.env.PORT;
 
-// Connect Database
+app.use(express.json());
+
+const connectDB = require("./config/DB.js");
 connectDB();
 
-app.get("/", (req, res) => {
-  res.send("init thecrew");
-});
+const userRoutes = require("./routes/userRoutes.js");
+app.use("/", userRoutes);
+
 app.listen(PORT, () => {
   console.log("Server of TheCrew running wild on :", PORT);
 });
