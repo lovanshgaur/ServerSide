@@ -2,7 +2,8 @@ const User = require("../model/User.js");
 
 const getUsers = async (req, res) => {
   try {
-    res.json({ message: "Get Request Successful!" });
+    const users = await User.find();
+    res.json({ message: "Get Request Successful!", users });
   } catch (error) {
     res.json("Get User Error:", error.message);
   }
