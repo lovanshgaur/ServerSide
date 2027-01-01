@@ -22,10 +22,12 @@ const userSchema = new mongoose.Schema(
       default: "avatar.png"
     },
     name: {
-      type: String
+      type: String,
+      default: ""
     },
     position: {
-      type: String
+      type: String,
+      default: ""
     }
   },
   { timestamps: true }

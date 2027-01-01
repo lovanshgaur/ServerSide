@@ -10,7 +10,9 @@ const connectDB = require("./config/DB.js");
 connectDB();
 
 const userRoutes = require("./routes/userRoutes.js");
+const authRoutes = require("./routes/authRoutes.js");
 app.use("/", userRoutes);
+app.use("/auth", authRoutes);
 
 app.listen(PORT, () => {
   console.log("Server of TheCrew running wild on :", PORT);
